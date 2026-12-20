@@ -173,6 +173,32 @@
         border-radius: var(--radius-medium);
         background: var(--c-corporate-soft);
         box-shadow: var(--shadow-flat);
+
+        // The question to a guest, with its button: its words may wrap in a narrow window.
+        &--guest {
+            // Below the tools, which stay in reach.
+            top: calc(var(--app-top) + #{pxtorem(62)});
+            align-items: center;
+            width: max-content;
+            max-width: calc(100vw - var(--gap-2x));
+            background: var(--c-background-raised);
+            box-shadow: var(--shadow);
+
+            .button {
+                flex: none;
+            }
+
+            // A phone: below the settings, left of the two buttons at the right edge.
+            @media (max-width: 767px) {
+                top: calc(var(--app-top) + #{pxtorem(48)});
+                left: var(--gap);
+                flex-wrap: wrap;
+                justify-content: flex-start;
+                width: auto;
+                max-width: calc(100vw - var(--gap-2x) - #{pxtorem(56)});
+                transform: none;
+            }
+        }
     }
 
     // On paper the picture and the legend follow each other down the page.

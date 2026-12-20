@@ -10,16 +10,17 @@
     width: min(#{pxtorem(720)}, calc(100vw - var(--gap-2x)));
     max-height: calc(100vh - var(--gap-2x));
     overflow-y: auto;
-    padding: var(--gap-15x);
+    padding: var(--gap);
 
     &__title {
-        font-size: var(--fs-medium);
+        font-size: var(--fs-small);
         font-weight: 650;
-        margin-bottom: var(--gap-05x);
+        margin-bottom: var(--gap-025x);
     }
 
     &__text {
-        font-size: var(--fs-note);
+        font-size: var(--fs-small);
+        line-height: 1.4;
 
         a {
             color: var(--c-corporate);
@@ -59,17 +60,34 @@
         font-size: var(--fs-small);
     }
 
+    // Three buttons of the same size in one row, so that the banner stays low.
     &__actions {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: flex-end;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: #{pxtorem(6)};
-        margin-top: var(--gap);
+        margin-top: #{pxtorem(10)};
 
-        @media (max-width: 560px) {
-            .button {
-                flex: 1 1 100%;
-                justify-content: center;
+        .button {
+            justify-content: center;
+            padding-inline: #{pxtorem(6)};
+            text-align: center;
+        }
+
+        // A phone has no room for three: refusing and accepting side by side, equally large, and
+        // the settings as a plain line below.
+        @media (max-width: 480px) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0 #{pxtorem(6)};
+
+            button.button:nth-child(2) {
+                order: 1;
+                grid-column: 1 / -1;
+                border-color: transparent;
+                background: none;
+                box-shadow: none;
+                padding-block: #{pxtorem(8)} 0;
+                font-size: var(--fs-small);
+                text-decoration: underline;
             }
         }
     }

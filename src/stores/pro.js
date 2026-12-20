@@ -74,6 +74,8 @@ export const useProStore = defineStore('pro', {
      */
     require(feature, reason, allowed = false, always = false) {
       if (!always && (allowed || (feature ? this.can(feature) : this.active))) return true
+      // A guest has no account to buy anything for: the way on is to sign up, which is free.
+      if (!always && useAccountStore().askToSignUp()) return false
       this.feature = feature
       this.reason = reason
       this.error = null

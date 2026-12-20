@@ -63,7 +63,7 @@ export const useCollectionStore = defineStore('collection', {
      */
     async saveCurrent() {
       const analysis = useAnalysisStore()
-      if (!analysis.image) return false
+      if (!analysis.image || useAccountStore().askToSignUp()) return false
       const isNew = !analysis.savedId
       if (isNew && !useProStore().require('save', FREE_IMAGES ? 'save more than one picture' : 'save pictures', this.items.length < FREE_IMAGES)) return false
       this.error = null
@@ -97,11 +97,12 @@ export const useCollectionStore = defineStore('collection', {
     /**
      * Keeps the picture on screen as the one used last, with its settings and colour changes, so
      * that it opens again after the next sign-in or start. Not the showcase behind signing in, and
-     * not a close-up (its base picture is the one that counts).
+     * not a close-up (its base picture is the one that counts). Not the sample of a guest either:
+     * it would take the place of the picture of whoever has an account here.
      */
     async rememberCurrent() {
       const analysis = useAnalysisStore()
-      if (!analysis.image || analysis.closeupId != null || usePaintsStore().showcase) return
+      if (!analysis.image || analysis.closeupId != null || usePaintsStore().showcase || useAccountStore().guest) return
       try {
         if (analysis.image !== lastImage) {
           lastBlob = await scaled(analysis.image, STORE_SIZE, 'blob', 0.9)

@@ -78,12 +78,15 @@
           <button v-if="!account.sentTo" class="gate__link gate__back" type="button" @click="account.showForm(null)">{{ t('Back') }}</button>
         </template>
 
-        <!-- What it is, what one gets, and a sample without an account. -->
+        <!-- What it is for, the way there in four steps, and a sample without an account. -->
         <template v-else>
-          <h1 id="gate-title" class="gate__title">{{ t('A mixing recipe for each main colour in your photo') }}</h1>
-          <p class="gate__text gate__text--lead">
-            {{ t('Your photo becomes numbered colour areas. Tap one for a recipe using your paints, with mixing ratios and water amounts.') }}
-          </p>
+          <h1 id="gate-title" class="gate__title">{{ t('Find watercolour mix recipes for painting from a photo') }}</h1>
+          <ol class="gate__steps">
+            <li class="gate__step">{{ t('Upload a photo') }}</li>
+            <li class="gate__step">{{ t('Choose which colours to use') }}</li>
+            <li class="gate__step">{{ t('Adapt settings for best results') }}</li>
+            <li class="gate__step">{{ t('Find the colour mix recipes') }}</li>
+          </ol>
           <div class="gate__start">
             <button class="button button--secondary gate__cta" type="button" @click="account.tryOut()">{{ t('See a sample recipe') }}</button>
             <button class="button gate__cta" type="button" @click="account.showForm('own')">{{ t('Try my own photo') }}</button>

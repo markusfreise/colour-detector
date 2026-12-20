@@ -58,7 +58,7 @@ const LANGS = {
       topic: 'Topic',
       faq: 'Questions and answers',
       cta: {
-        title: 'A mixing recipe for each main colour in your photo',
+        title: 'Find watercolour mix recipes for painting from a photo',
         text: 'Your photo becomes numbered colour areas. Tap one for a recipe using your paints, with mixing ratios and water amounts. Open samples without an account. Your photo never leaves your device.',
         button: 'See a sample recipe',
       },
@@ -99,7 +99,7 @@ const LANGS = {
       topic: 'Thema',
       faq: 'Fragen und Antworten',
       cta: {
-        title: 'Für jede Hauptfarbe in deinem Foto ein Mischrezept',
+        title: 'Finde Mischrezepte für dein Aquarell nach Foto',
         text: 'Dein Foto wird zu nummerierten Farbflächen. Tippe eine an und sieh, welche deiner Aquarellfarben du in welchem Verhältnis und mit wie viel Wasser mischst. Beispielfotos ohne Konto öffnen. Dein Foto verlässt nie dein Gerät.',
         button: 'Mischrezept im Beispielfoto ansehen',
       },

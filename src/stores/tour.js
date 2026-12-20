@@ -16,10 +16,17 @@ export const useTourStore = defineStore('tour', {
   state: () => ({
     step: null, // the step shown, 0..3; null while there is no tour
     seen: seenBefore(),
+    hint: false, // only its last step, for a guest: how to get at a recipe
   }),
   actions: {
     start() {
+      this.hint = false
       this.step = 0
+    },
+    /** One step on its own. The tour is not counted as seen: it comes with the account. */
+    showHint(step) {
+      this.hint = true
+      this.step = step
     },
     next(steps) {
       if (this.step === null) return
@@ -39,6 +46,10 @@ export const useTourStore = defineStore('tour', {
     /** Skipped or finished: it does not come back by itself on this device. */
     end() {
       this.step = null
+      if (this.hint) {
+        this.hint = false
+        return
+      }
       this.seen = true
       try {
         localStorage.setItem(KEY, 'seen')

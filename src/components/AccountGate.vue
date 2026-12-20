@@ -12,8 +12,7 @@
       <!-- Always in the page, so that every photo fades in, the first one too. -->
       <img class="gate__photo" :class="{ 'gate__photo--shown': photoShown }" :src="photo ?? undefined" alt="" />
     </div>
-    <!-- Once the link is sent, the card is only the logo, the message and the links at the bottom. -->
-    <section class="card panel gate__card" :class="{ 'gate__card--sent': account.sentTo && !account.user }" aria-labelledby="gate-title">
+    <section class="card panel gate__card" :class="{ 'gate__card--sent': sent }" aria-labelledby="gate-title">
       <!-- The language, before anything else is read. Each under its own name. -->
       <div class="gate__languages" role="group" :aria-label="t('Language')">
         <button
@@ -30,113 +29,89 @@
           {{ language.toUpperCase() }}
         </button>
       </div>
+
       <div class="gate__main">
-      <!-- The logo in the colour of the text, so it reads in light and dark. -->
-      <h1 id="gate-title" class="gate__title">
+        <!-- The logo in the colour of the text, so it reads in light and dark. -->
         <span class="gate__logo" role="img" :aria-label="APP_NAME" v-html="logo"></span>
-      </h1>
-      <p v-if="account.notice" class="gate__notice" :class="{ 'gate__notice--error': account.notice.kind === 'error' }">
-        {{ account.notice.text }}
-      </p>
-
-      <p v-if="!account.loaded" class="gate__text">{{ t('One moment…') }}</p>
-
-      <!-- Signed in: the two statements the app needs before it opens. -->
-      <template v-else-if="account.user">
-        <p class="gate__text">{{ t('Signed in as') }} <strong>{{ account.user.email }}</strong>{{ t('. Before you start:') }}</p>
-        <label class="checkbox gate__check">
-          <input v-model="privacy" type="checkbox" />
-          <span>
-            {{ t('I have read the') }} <a :href="legalPage('privacy')" target="_blank" rel="noopener">{{ t('privacy policy') }}</a> {{ t('and the') }}
-            <a :href="legalPage('terms')" target="_blank" rel="noopener">{{ t('terms') }}</a> {{ t('and agree to them.') }}
-          </span>
-        </label>
-        <label class="checkbox gate__check">
-          <input v-model="local" type="checkbox" />
-          <span>
-            {{
-              t(
-                "I understand that my pictures, paint boxes and collection are stored only in this browser on this device and not in the cloud. They are not part of my account, and they are gone if I clear the browser's data.",
-              )
-            }}
-          </span>
-        </label>
-        <div class="gate__actions">
-          <button class="button" type="button" :disabled="!privacy || !local || account.busy" @click="account.agree()">{{ t('Continue') }}</button>
-          <button class="button button--ghost" type="button" :disabled="account.busy" @click="account.signOut()">{{ t('Sign out') }}</button>
-        </div>
-      </template>
-
-      <template v-else>
-        <div v-if="buttons.length && !account.sentTo" class="gate__providers">
-          <button v-for="p in buttons" :key="p.id" class="button button--secondary gate__provider" type="button" @click="account.signInWith(p.id)">
-            <span v-if="p.id !== 'meta'" :class="['gate__mark', `gate__mark--${p.id}`]" aria-hidden="true"></span>
-            {{ t('Continue with {name}', { name: p.name }) }}
-          </button>
-          <p class="gate__or">{{ t('Or sign in via e-mail') }}</p>
-        </div>
-        <p v-if="account.sentTo && account.testLink" class="gate__text">
-          {{ t('Local test, no mail sent. The sign-in link for') }} <strong>{{ account.sentTo }}</strong>:
-          <a :href="account.testLink">{{ account.testLink }}</a>
+        <p v-if="account.notice" class="gate__notice" :class="{ 'gate__notice--error': account.notice.kind === 'error' }">
+          {{ account.notice.text }}
         </p>
-        <p v-else-if="account.sentTo" class="gate__text">
-          {{ t('A sign-in link is on its way to') }} <strong>{{ account.sentTo }}</strong>{{ t('. Open it on this device; it works for 15 minutes.') }}
-        </p>
-        <div v-if="account.sentTo" class="gate__actions">
-          <button class="button" type="button" @click="account.sentTo = ''">{{ t('Use different address') }}</button>
-        </div>
-        <!-- Signing in and signing up are the same link by e-mail; the second form is there for
-             people who look for one. Only signing up asks for an invitation code. -->
-        <!-- The address, the button, and the way to the other form; the placeholder says what goes
-             in, the label is only for screen readers. -->
-        <form v-else-if="!signingUp" class="gate__form" @submit.prevent="account.sendLink(email)">
-          <input v-model.trim="email" class="input gate__email" type="email" required autocomplete="email" :aria-label="t('Sign in with e-mail')" :placeholder="t('Your e-mail address')" />
-          <button class="button button--secondary gate__submit" type="submit" :disabled="account.busy || !email">{{ t('Get a sign-in link') }}</button>
-          <button class="gate__link gate__switch" type="button" @click="signingUp = true">{{ t('Sign up for free') }}</button>
-        </form>
-        <form v-else class="gate__form" @submit.prevent="account.sendLink(email, code)">
-          <input v-model.trim="email" class="input gate__email" type="email" required autocomplete="email" :aria-label="t('Sign up for free')" :placeholder="t('Your e-mail address')" />
-          <!-- Optional: a code unlocks everything for good. Without one the account is a free one. -->
-          <label v-if="account.invitation" class="field gate__field">
-            <span class="field__label">{{ t('Invitation code (optional)') }}</span>
-            <input v-model.trim="code" class="input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+
+        <!-- Who was signed in here before most likely still is: not the first screen for a moment. -->
+        <p v-if="!account.loaded && account.returning" id="gate-title" class="gate__text">{{ t('One moment…') }}</p>
+
+        <!-- Signed in: the two statements the app needs before it opens. -->
+        <template v-else-if="account.user">
+          <h1 id="gate-title" class="gate__title gate__title--small">{{ t('Signed in as') }} {{ account.user.email }}</h1>
+          <label class="checkbox gate__check">
+            <input v-model="privacy" type="checkbox" />
+            <span>
+              {{ t('I have read the') }} <a :href="legalPage('privacy')" target="_blank" rel="noopener">{{ t('privacy policy') }}</a> {{ t('and the') }}
+              <a :href="legalPage('terms')" target="_blank" rel="noopener">{{ t('terms') }}</a> {{ t('and agree to them.') }}
+            </span>
           </label>
-          <button class="button button--secondary gate__submit" type="submit" :disabled="account.busy || !email">{{ t('Create my account') }}</button>
-          <button class="gate__link gate__switch" type="button" @click="signingUp = false">{{ t('Sign in with account') }}</button>
-        </form>
-
-        <!-- Below the form: the early bird of plans.json until its last day, then the Pro version
-             and the manual side by side. At the foot of the column, level with the picture beside it. -->
-        <div v-if="!account.sentTo" class="gate__extras">
-          <p v-if="earlyBird" class="gate__offer">
-            <strong class="gate__offer-percent">{{ early.percent_off }}%</strong>
-            <span class="gate__offer-terms">{{ t('off yearly and lifetime') }}<br />{{ t('early bird until 30 Nov 2026') }}</span>
-          </p>
-          <div class="gate__more">
-            <a class="button gate__more-link" :href="legalPage('pricing')" target="_blank" rel="noopener">{{ t('Pro version') }}</a>
-            <a v-if="!isNative" class="button gate__more-link" :href="legalPage('manual')" target="_blank" rel="noopener">{{ t('Manual') }}</a>
+          <label class="checkbox gate__check">
+            <input v-model="local" type="checkbox" />
+            <span>
+              {{
+                t(
+                  "I understand that my pictures, paint boxes and collection are stored only in this browser on this device and not in the cloud. They are not part of my account, and they are gone if I clear the browser's data.",
+                )
+              }}
+            </span>
+          </label>
+          <div class="gate__actions">
+            <button class="button button--secondary" type="button" :disabled="!privacy || !local || account.busy" @click="account.agree()">{{ t('Continue') }}</button>
+            <button class="button button--ghost" type="button" :disabled="account.busy" @click="account.signOut()">{{ t('Sign out') }}</button>
           </div>
-        </div>
-      </template>
+          <p v-if="account.error" class="gate__error" role="alert">{{ account.error }}</p>
+        </template>
 
-      <p v-if="account.error" class="gate__error">{{ account.error }}</p>
-      <p v-if="account.loaded && !account.user && account.error" class="gate__actions">
-        <button class="button button--ghost" type="button" @click="account.refresh()">{{ t('Try again') }}</button>
-      </p>
+        <!-- The form: to sign in, or to sign up for a photo of one's own. -->
+        <template v-else-if="account.signInAt">
+          <h1 id="gate-title" class="gate__title gate__title--small">{{ account.signInAt === 'own' ? t('Get recipes for your own photo') : t('Sign in') }}</h1>
+          <p v-if="account.signInAt === 'own' && !account.sentTo" class="gate__text">
+            {{ t('Free: a 12-colour starter set, sample photos and one photo of your own with all image tools, including your own colours. No credit card needed.') }}
+          </p>
+          <p v-if="!account.loaded" class="gate__text">{{ t('One moment…') }}</p>
+          <SignInForm v-else />
+          <button v-if="!account.sentTo" class="gate__link gate__back" type="button" @click="account.showForm(null)">{{ t('Back') }}</button>
+        </template>
+
+        <!-- What it is, what one gets, and a sample without an account. -->
+        <template v-else>
+          <h1 id="gate-title" class="gate__title">{{ t('A mixing recipe for each main colour in your photo') }}</h1>
+          <p class="gate__text gate__text--lead">
+            {{ t('Your photo becomes numbered colour areas. Tap one for a recipe using your paints, with mixing ratios and water amounts.') }}
+          </p>
+          <div class="gate__start">
+            <button class="button button--secondary gate__cta" type="button" @click="account.tryOut()">{{ t('See a sample recipe') }}</button>
+            <button class="button gate__cta" type="button" @click="account.showForm('own')">{{ t('Try my own photo') }}</button>
+          </div>
+          <p class="gate__reassurance">{{ t('Open samples without an account. Your photo never leaves your device.') }}</p>
+          <p class="gate__signin">
+            <button class="gate__link" type="button" @click="account.showForm('signin')">{{ t('Sign in') }}</button>
+          </p>
+          <template v-if="account.error">
+            <p class="gate__error" role="alert">{{ account.error }}</p>
+            <p class="gate__actions">
+              <button class="button button--ghost" type="button" @click="account.refresh()">{{ t('Try again') }}</button>
+            </p>
+          </template>
+        </template>
       </div>
 
-      <!-- What the app does: one sentence, the three steps, and a desk with the printed result. -->
-      <aside v-if="!account.sentTo || account.user" class="gate__how" aria-labelledby="how-title">
-        <h2 id="how-title" class="gate__how-title">{{ t('The app that shows you how to mix the right watercolours for your pictures.') }}</h2>
-        <ol class="gate__steps">
-          <li v-for="step in steps" :key="step" class="gate__step">{{ t(step) }}</li>
-        </ol>
-        <img class="gate__image" :src="signinImage" :alt="t('A watercolour palette beside the printed colour cards and the picture as numbered areas')" />
-      </aside>
+      <!-- The proof: an area of a sample and its recipe, as the app shows them. -->
+      <figure v-if="!sent" class="gate__proof">
+        <img class="gate__image" :src="proof" width="1040" height="1040" :alt="t('The sample photo Rooftops at dusk as numbered colour areas, and the recipe of one of them')" />
+        <figcaption class="gate__caption">{{ t('Which paints to use, how to combine them and how much water.') }}</figcaption>
+      </figure>
 
       <!-- Below both columns, in one row. -->
       <footer class="gate__footer">
         <a :href="legalPage('pricing')">{{ t('Prices') }}</a>
+        <a :href="legalPage('manual')">{{ t('Manual') }}</a>
+        <a :href="legalPage('about')">{{ t('About') }}</a>
         <a :href="legalPage('privacy')">{{ t('Privacy') }}</a>
         <a :href="legalPage('terms')">{{ t('Terms') }}</a>
         <a :href="legalPage('imprint')">{{ t('Imprint') }}</a>
@@ -148,50 +123,35 @@
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useAccountStore } from '../stores/account.js'
 import { useAnalysisStore, SAMPLES } from '../stores/analysis.js'
 import { usePaintsStore } from '../stores/paints.js'
 import { showcasePaints } from '../data/showcase.js'
 import PaintingCanvas from './PaintingCanvas.vue'
 import DebugMenu from './DebugMenu.vue'
+import SignInForm from './SignInForm.vue'
 import { APP_NAME } from '../config.js'
-import { PLANS } from '../lib/entitlements.js'
 import logoSvg from '../../resources/logo.svg?raw'
 import background from '../../resources/background.webp'
-import signinImage from '../../resources/howto/signin.webp'
+import proofEn from '../../resources/howto/proof-en.webp'
+import proofDe from '../../resources/howto/proof-de.webp'
 import { useConsentStore } from '../stores/consent.js'
 import { usePreferencesStore } from '../stores/preferences.js'
 import { useText } from '../i18n/index.js'
-import { isNative } from '../lib/native.js'
 
 const { t, legalPage } = useText()
 const consent = useConsentStore()
 const preferences = usePreferencesStore()
-const steps = ['Add a reference photo for your picture', 'Add your watercolours', 'Let the app analyse the mixes']
+// A screenshot of the app in each language (docs/manual/tools/proof.mjs).
+const proof = computed(() => (preferences.locale === 'de' ? proofDe : proofEn))
 
 const account = useAccountStore()
-// The early-bird offer runs until the end of its last day, Berlin time.
-const early = PLANS.early_bird
-const earlyBird = !!early?.active && Date.now() <= Date.parse(`${early.ends}T23:59:59+01:00`)
 const logo = logoSvg.replace(/fill="black"/g, 'fill="currentColor"')
-const email = ref('')
-const code = ref('')
-const signingUp = ref(false)
-// The debug menu chooses between signing in and signing up.
-watch(
-  () => account.preview,
-  (screen) => {
-    if (screen === 'signin' || screen === 'signup') signingUp.value = screen === 'signup'
-  },
-  { immediate: true },
-)
+// Once the link is sent, the card is only the logo, the message and the links at the bottom.
+const sent = computed(() => Boolean(account.sentTo && account.signInAt && !account.user))
 const privacy = ref(false)
 const local = ref(false)
-
-const NAMES = { google: 'Google', apple: 'Apple', meta: 'Facebook' }
-// The providers the server has keys for, in a fixed order.
-const buttons = computed(() => ['google', 'apple', 'meta'].filter((id) => account.providers.includes(id)).map((id) => ({ id, name: NAMES[id] })))
 
 // The showcase: a rendering, a few seconds to look at it, the next photo fading in over it, and
 // that photo giving way to its own rendering. It runs while the gate is open for somebody who is
@@ -279,4 +239,5 @@ watch(
   { immediate: true },
 )
 onBeforeUnmount(stopShowcase)
+onMounted(() => account.count('visit'))
 </script>

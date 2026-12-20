@@ -85,6 +85,7 @@ function unlockPicture(array $user, string $key): string
         }
         run('INSERT INTO picture_unlocks (user_id, picture_key, created_at) VALUES (?, ?, ?)', [$id, $key, time()]);
         ledgerLine($id, -1, 'spend', 'picture', 'unlock:' . $id . ':' . $key);
+        addCount('unlock');
         return 'unlocked';
     });
 }

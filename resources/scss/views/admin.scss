@@ -37,6 +37,36 @@
         }
     }
 
+    &__counts {
+        margin-bottom: var(--gap-15x);
+    }
+
+    &__counts-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(#{pxtorem(120)}, 1fr));
+        gap: #{pxtorem(8)};
+    }
+
+    &__counts-item {
+        display: flex;
+        flex-direction: column-reverse;
+        justify-content: flex-end;
+        padding: #{pxtorem(10)} #{pxtorem(12)};
+        border-radius: var(--radius-medium);
+        background: var(--c-corporate-soft);
+
+        dt {
+            color: var(--c-copy-light);
+            font-size: var(--fs-small);
+        }
+
+        dd {
+            font-size: var(--fs-large);
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+
     &__search {
         display: flex;
         gap: #{pxtorem(8)};

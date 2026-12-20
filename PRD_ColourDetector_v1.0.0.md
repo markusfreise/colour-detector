@@ -99,7 +99,7 @@ Commit convention: `<type>(TASK-xx): <summary>` — types feat, fix, chore, refa
 No `.env` is needed: the app has no secrets and no API. Local is fully self-sufficient.
 
 ## 6. Auth & permissions
-**Not needed** — the app has no login. The deploy webhook is protected by GitHub's HMAC-SHA256 signature (`X-Hub-Signature-256`).
+**Accounts** (TASK-35, only in builds with `VITE_ACCOUNT_API`): an account is an e-mail address, signed in by a link or a provider. Since TASK-76 a visitor may also open the samples as a guest, without an account; an own photo, saving and the collection ask for one. The server counts events per day without anything that points to a person (TASK-78). The deploy webhook is protected by GitHub's HMAC-SHA256 signature (`X-Hub-Signature-256`).
 
 ## 7. User stories & use cases
 

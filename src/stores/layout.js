@@ -42,6 +42,10 @@ export const useLayoutStore = defineStore('layout', {
       this.collapsed.controls = false
       this.persist()
     },
+    /** For a guest: the picture without panels over it, so that tapping it is what offers itself. */
+    foldForNow() {
+      this.collapsed = { ...this.collapsed, controls: true, palette: true }
+    },
     /** The panels as on a first visit: folded and placed by default (the debug menu). */
     reset() {
       this.collapsed = {}

@@ -68,6 +68,8 @@ for (const file of files) {
       errors.push(`${where}: ${attr} "${value}" points to nothing`)
       continue
     }
+    // #sample and #signup are read by the app itself (src/lib/account.js, readReturn).
+    if (address === `${SITE}/` && ['sample', 'signup'].includes(anchor)) continue
     if (anchor && goal.endsWith('.html') && !read(goal).ids.has(anchor)) errors.push(`${where}: anchor "#${anchor}" of "${value}" is missing`)
   }
 

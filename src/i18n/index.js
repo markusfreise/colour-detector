@@ -37,8 +37,8 @@ export function regionOf(locale) {
 
 // The text pages next to the app, in each language (relative to the app, as its links are).
 const PAGES = {
-  en: { privacy: 'privacy/', terms: 'terms/', imprint: 'imprint/', manual: 'manual/', pricing: 'pricing/' },
-  de: { privacy: 'de/datenschutz/', terms: 'de/agb/', imprint: 'de/impressum/', manual: 'de/handbuch/', pricing: 'de/preise/' },
+  en: { privacy: 'privacy/', terms: 'terms/', imprint: 'imprint/', manual: 'manual/', pricing: 'pricing/', about: 'about/' },
+  de: { privacy: 'de/datenschutz/', terms: 'de/agb/', imprint: 'de/impressum/', manual: 'de/handbuch/', pricing: 'de/preise/', about: 'de/ueber/' },
 }
 
 /** The address of a text page (privacy, terms, imprint, manual, pricing) in that language. */

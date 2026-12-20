@@ -172,12 +172,16 @@ function handleStripeEvent(array $event): never
             if (($object['mode'] ?? '') === 'payment' && ($object['payment_status'] ?? '') === 'paid') {
                 // A pack adds its credits; a payment before packs existed was the lifetime licence.
                 if ($bought['type'] === 'credit_pack') {
-                    recordPackPurchase($userId, $bought, $object);
+                    if (recordPackPurchase($userId, $bought, $object)) {
+                        addCount('purchase_pack');
+                    }
                 } else {
                     run('UPDATE users SET lifetime = 1 WHERE id = ?', [$userId]);
+                    addCount('purchase_plan');
                 }
             } elseif (($object['mode'] ?? '') === 'subscription' && ($object['subscription'] ?? null)) {
                 storeSubscription(stripe('GET', 'subscriptions/' . $object['subscription']));
+                addCount('purchase_plan');
             }
             break;
         case 'customer.subscription.created':

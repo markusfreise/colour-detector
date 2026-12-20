@@ -1,0 +1,29 @@
+@use "../functions" as *;
+
+// For a guest, over the app: signing up for a photo of their own (SignUpDialog.vue).
+
+.signup {
+    width: min(#{pxtorem(480)}, calc(100vw - var(--gap-2x)));
+    padding: var(--gap-15x);
+    color: var(--c-copy);
+
+    &::backdrop {
+        background: var(--c-backdrop);
+    }
+
+    &__title {
+        margin-bottom: var(--gap-05x);
+        font-size: var(--fs-large);
+        font-weight: 700;
+        line-height: 1.25;
+    }
+
+    &__text {
+        margin-bottom: var(--gap);
+        color: var(--c-copy-light);
+    }
+
+    &__actions {
+        margin-top: var(--gap);
+    }
+}

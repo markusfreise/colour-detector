@@ -27,6 +27,9 @@ function writeCache(user) {
 
 class Offline extends Error {}
 
+// What was counted since the page was loaded: each event once (count below).
+const counted = new Set()
+
 // The balance before paying for a pack, to see when Stripe's confirmation has added to it.
 const BEFORE_KEY = 'colour-detector:credits-before'
 function creditsBefore() {
@@ -70,6 +73,7 @@ export const useAccountStore = defineStore('account', {
     // False: the app opens without signing in and nothing is locked (no API, or a development host).
     enabled: typeof window !== 'undefined' && accountsWanted(ACCOUNT_API, window.location),
     loaded: false,
+    returning: Boolean(readCache()), // somebody was signed in here before
     user: null,
     providers: [],
     products: [], // what can be bought: [{ key, type, interval, quantity }], see server/plans.json
@@ -83,13 +87,16 @@ export const useAccountStore = defineStore('account', {
     sentTo: '', // the address a sign-in link went to
     testLink: '', // local test: the sign-in link, shown instead of mailed
     open: false, // account dialog
-    welcome: false, // just signed in: the plans are offered once the app is open
+    guest: false, // trying a sample without an account, until the page is loaded again
+    signInAt: null, // the form on the first screen: 'signin', 'own' (to use an own photo) or null
+    signUpOpen: false, // the form over the app, for a guest (SignUpDialog.vue)
     preview: null, // the debug menu shows a sign-in screen: 'signin', 'signup', 'sent' or 'consent'
     previewSaved: null, // what the preview replaced, to put back
   }),
   getters: {
-    // The app itself may be used: signed in, and both statements agreed to.
-    ready: (state) => !state.preview && (!state.enabled || Boolean(state.user?.consent)),
+    // The app itself may be used: signed in, and both statements agreed to; or as a guest, who
+    // has the samples only (askToSignUp).
+    ready: (state) => !state.preview && (!state.enabled || state.guest || Boolean(state.user?.consent)),
     pro: (state) => Boolean(state.user?.pro),
     credits: (state) => state.user?.credits ?? 0,
     /** Hashes of the photos unlocked with a credit, as far as their keys are worked out (learnKeys). */
@@ -106,7 +113,7 @@ export const useAccountStore = defineStore('account', {
   actions: {
     /** The debug menu: shows one of the sign-in screens with made-up data, or (null) the app again. */
     showPreview(screen) {
-      if (!this.preview) this.previewSaved = { loaded: this.loaded, user: this.user, sentTo: this.sentTo, invitation: this.invitation, testLink: this.testLink }
+      if (!this.preview) this.previewSaved = { loaded: this.loaded, user: this.user, guest: this.guest, signInAt: this.signInAt, sentTo: this.sentTo, invitation: this.invitation, testLink: this.testLink }
       if (!screen) {
         Object.assign(this, this.previewSaved ?? {})
         this.preview = null
@@ -120,12 +127,44 @@ export const useAccountStore = defineStore('account', {
       this.invitation = true
       this.user = screen === 'consent' ? { email: 'test@example.org', consent: false } : null
       this.sentTo = screen === 'sent' ? 'test@example.org' : ''
+      this.signInAt = screen === 'signin' ? 'signin' : screen === 'signup' || screen === 'sent' ? 'own' : null
     },
     async init() {
       if (!this.enabled) return
       // A sign-in link opened in a tab that already shows the app only changes the fragment.
       window.addEventListener('hashchange', () => this.comeBack())
       await this.comeBack()
+    },
+    /** A sample without an account: the app opens with one, see App.vue. */
+    tryOut() {
+      this.guest = true
+      this.signInAt = null
+      this.error = null
+      this.count('sample_opened')
+    },
+    /** The form to sign in or up on the first screen: 'signin', 'own', or null for the way back. */
+    showForm(which) {
+      this.signInAt = which
+      this.error = null
+      if (which) this.count('signup_opened')
+    },
+    /** True for a guest, who is asked to sign up for what they were about to do. */
+    askToSignUp() {
+      if (!this.guest) return false
+      this.error = null
+      this.signUpOpen = true
+      this.count('signup_opened')
+      return true
+    },
+    /**
+     * Counts that something happened, once per page load: only a number per day on the server
+     * (server/counts.php), without cookie, address or account, and so independent of the consent
+     * for Google Analytics.
+     */
+    count(name) {
+      if (!this.enabled || counted.has(name)) return
+      counted.add(name)
+      call('count', { name }).catch(() => {}) // a number missing is no harm
     },
     // Reads what the address says after signing in or paying, then asks who is signed in.
     async comeBack() {
@@ -136,7 +175,7 @@ export const useAccountStore = defineStore('account', {
       if (back.notice) this.notice = { ...back.notice, text: t(back.notice.text) }
       if (back.magic) await this.attempt(() => call('auth/magic/verify', { token: back.magic }))
       await this.refresh()
-      if (back.signedIn && this.user) this.welcome = true
+      if (back.start && !this.user) back.start === 'sample' ? this.tryOut() : this.showForm('own')
       // Stripe confirms a payment a moment after the buyer is back.
       if (back.notice?.kind === 'paid') this.awaitPurchase()
       if (back.notice?.kind === 'pictures') this.awaitCredits(creditsBefore())
@@ -156,6 +195,10 @@ export const useAccountStore = defineStore('account', {
         }
         this.offline = false
         this.user = data.user
+        if (this.user) {
+          this.guest = false
+          this.signUpOpen = false
+        }
         this.providers = data.providers
         this.products = data.products ?? []
         this.invitation = Boolean(data.invitation)
@@ -227,7 +270,6 @@ export const useAccountStore = defineStore('account', {
       // A local test account is signed in at once.
       if (data.signedIn) {
         await this.refresh()
-        this.welcome = true
         return
       }
       this.sentTo = email
@@ -244,6 +286,7 @@ export const useAccountStore = defineStore('account', {
         writeCache(null)
         this.sentTo = ''
         this.testLink = ''
+        this.signInAt = null
         this.open = false
       }
     },

@@ -1,6 +1,7 @@
 <template>
   <ImpersonationBar />
-  <!-- With accounts on, the app opens after signing in and agreeing to the two statements. -->
+  <!-- With accounts on, the app opens after signing in and agreeing to the two statements, or for
+       a guest with a sample. -->
   <AccountGate v-if="!account.ready" />
   <div
     v-else
@@ -16,6 +17,12 @@
       {{ account.notice.text }}
       <button class="app__footer-link" type="button" @click="account.notice = null">{{ t('Hide') }}</button>
     </p>
+    <!-- A guest who has seen a recipe: the way to one's own photo. -->
+    <p v-if="account.guest && recipeSeen && !guestBarHidden" class="app__notice app__notice--guest">
+      {{ t('What would the recipes for your own photo look like?') }}
+      <button class="button button--secondary" type="button" @click="account.askToSignUp()">{{ t('Try my photo') }}</button>
+      <button class="app__footer-link" type="button" @click="guestBarHidden = true">{{ t('Hide') }}</button>
+    </p>
     <main class="app__main">
       <!-- The picture is the background of the window; everything else lies over it. -->
       <div class="app__stage">
@@ -27,10 +34,10 @@
           <button class="button button--ghost app__burger" type="button" :aria-expanded="menuOpen" :data-hint="t('Menu')" @click="menuOpen = !menuOpen">
             <AppIcon name="menu" :label="t('Menu')" />
           </button>
-          <GetPro class="app__menu-pro" @open="getPro" />
+          <GetPro v-if="!account.guest" class="app__menu-pro" @open="getPro" />
         </div>
         <div class="app__left-buttons" @click="menuOpen = false">
-          <ImageOps @show-collection="collectionDialog.open()" @show-samples="sampleDialog.open()" @export-picture="painting.exportJpg()" />
+          <ImageOps @show-collection="openCollection" @show-samples="sampleDialog.open()" @export-picture="painting.exportJpg()" />
           <button
             class="button button--ghost app__help"
             :class="{ 'button--active': hints }"
@@ -92,6 +99,7 @@
     <CollectionDialog ref="collectionDialog" />
     <SampleDialog ref="sampleDialog" />
     <ProDialog />
+    <SignUpDialog />
     <AccountDialog />
     <GuidedTour />
   </div>
@@ -101,7 +109,7 @@
 
 <script setup>
 import { onMounted, ref, watch } from 'vue'
-import { useAnalysisStore } from './stores/analysis.js'
+import { useAnalysisStore, SAMPLES } from './stores/analysis.js'
 import PaintingCanvas from './components/PaintingCanvas.vue'
 import CloseupBar from './components/CloseupBar.vue'
 import CloseupStrip from './components/CloseupStrip.vue'
@@ -120,6 +128,7 @@ import PrintLegend from './components/PrintLegend.vue'
 import CollectionDialog from './components/CollectionDialog.vue'
 import SampleDialog from './components/SampleDialog.vue'
 import ProDialog from './components/ProDialog.vue'
+import SignUpDialog from './components/SignUpDialog.vue'
 import AppIcon from './components/AppIcon.vue'
 import GetPro from './components/GetPro.vue'
 import DebugMenu from './components/DebugMenu.vue'
@@ -160,6 +169,7 @@ const hints = ref(false)
 // The guided tour: once on every device, when the app is open and the cookie question answered;
 // again from Help or from a link to #tour (the manual has one).
 const tour = useTourStore()
+const RECIPES = 3 // the step "Find the recipes" of GuidedTour.vue
 const askedForTour = window.location.hash === '#tour'
 // The picture used last is in place (or there is none): only then, so that its loading does not
 // count as the photo of step 1.
@@ -173,7 +183,10 @@ function startTour() {
 watch(
   () => account.ready && opened.value && !consent.bannerVisible,
   (free) => {
-    if (free && tour.step === null && (askedForTour || !tour.seen)) tour.start()
+    if (!free || tour.step !== null) return
+    // A guest has a picture already and gets only the last step: where the recipes are.
+    if (account.guest) tour.showHint(RECIPES)
+    else if (askedForTour || !tour.seen) tour.start()
   },
   { immediate: true, flush: 'post' },
 )
@@ -181,21 +194,31 @@ function toggleHints() {
   hints.value = !hints.value
   if (hints.value) menuOpen.value = true
 }
-// Right after signing in (and agreeing, the first time) the plans come up once, unless they are paid for.
+// A guest (stores/account.js): the sample they start with, and what they have seen.
+const GUEST_SAMPLE = SAMPLES.findIndex((sample) => sample.name === 'Rooftops at dusk')
+const recipeSeen = ref(false)
+const guestBarHidden = ref(false)
+watch(
+  () => account.ready && analysis.inspectedColour,
+  (colour) => {
+    if (!colour) return
+    if (account.guest) {
+      recipeSeen.value = true
+      if (tour.hint) tour.end()
+    }
+    account.count('recipe_seen')
+  },
+)
+// The collection is this browser's: a guest does not look into what somebody with an account saved.
+function openCollection() {
+  if (!account.askToSignUp()) collectionDialog.value.open()
+}
+// The plans come up when something needs them, or with "Get pro"; not by themselves after signing in.
 const pro = useProStore()
 function getPro() {
   menuOpen.value = false
   pro.require(null, 'use everything')
 }
-watch(
-  () => account.ready && account.welcome && account.loaded,
-  (show) => {
-    if (!show) return
-    account.welcome = false
-    if (!pro.active && account.products.length) pro.require(null, 'use everything')
-  },
-  { flush: 'post' },
-)
 // The key of the photo on screen in this account, to know whether a credit unlocked it.
 watch(
   () => [analysis.picture?.hash, account.user?.pictureSalt],
@@ -217,7 +240,7 @@ watch(
 // they are found. Not for the showcase behind signing in.
 const layout = useLayoutStore()
 watch(
-  () => !!analysis.image && !analysis.busy && !paints.showcase,
+  () => !!analysis.image && !analysis.busy && !paints.showcase && !account.guest,
   (ready) => {
     if (ready) layout.showSettingsOnce()
   },
@@ -242,6 +265,10 @@ watch(
   async (ready) => {
     if (!ready) return
     try {
+      if (account.guest) {
+        layout.foldForNow()
+        return await analysis.loadSample(GUEST_SAMPLE)
+      }
       if (!analysis.image) await collection.openLast()
       if (!restoring) return
       const read = await readRestoreCode(restoring)

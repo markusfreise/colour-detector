@@ -29,7 +29,7 @@
     <!-- A thin line around the picture, 1px on screen at every zoom. -->
     <div v-if="analysis.image && !backdrop" class="painting__edge" :style="edgeStyle" aria-hidden="true"></div>
     <!-- No picture yet: the whole canvas is the way to the first one. -->
-    <label v-if="!analysis.image && !analysis.busy && !backdrop" class="painting__welcome">
+    <label v-if="!analysis.image && !analysis.busy && !backdrop" class="painting__welcome" @click="account.askToSignUp() && $event.preventDefault()">
       <input class="painting__file" type="file" accept="image/*,.wcl" @change="onWelcomeFile" />
       <span class="painting__welcome-text">
         {{ t('Welcome to {app}', { app: APP_NAME }) }}<br />
@@ -132,6 +132,7 @@ import { toneGrey, greyOf, meanLightness, backgroundLightness } from '../lib/blo
 import RecipeTip from './RecipeTip.vue'
 import AppIcon from './AppIcon.vue'
 import GetPro from './GetPro.vue'
+import { useAccountStore } from '../stores/account.js'
 import ViewSwitch from './ViewSwitch.vue'
 import BusySpinner from './BusySpinner.vue'
 import { closeupRect } from '../lib/closeup.js'
@@ -161,6 +162,7 @@ function onWelcomeFile(event) {
 const analysis = useAnalysisStore()
 const paints = usePaintsStore()
 const pro = useProStore()
+const account = useAccountStore()
 const layout = useLayoutStore()
 
 // The numbers button steps through no numbers, numbers, numbers on a backdrop. Its icon and

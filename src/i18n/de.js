@@ -386,15 +386,11 @@ export default {
   // Sign-in
   'One moment…': 'Einen Moment …',
   'Signed in as': 'Angemeldet als',
-  '. Before you start:': '. Bevor du anfängst:',
   'I have read the': 'Ich habe die',
   'and the': 'und die',
   'and agree to them.': 'gelesen und stimme ihnen zu.',
   'I understand that my pictures, paint boxes and collection are stored only in this browser on this device and not in the cloud. They are not part of my account, and they are gone if I clear the browser\'s data.': 'Ich weiß, dass meine Bilder, Farbkästen und meine Sammlung nur in diesem Browser auf diesem Gerät gespeichert werden und nicht in der Cloud. Sie gehören nicht zu meinem Konto und sind weg, wenn ich die Daten des Browsers lösche.',
   'Continue': 'Weiter',
-  'Pro version': 'Pro-Version',
-  'off yearly and lifetime': 'auf Jahresabo und Lifetime',
-  'early bird until 30 Nov 2026': 'im Early Bird bis 30.11.2026',
   'Prices': 'Preise',
   'This is not a Watercolourlove picture file.': 'Das ist keine Bilddatei von Watercolourlove.',
   'This picture file comes from a newer version of the app.': 'Diese Bilddatei stammt aus einer neueren Version der App.',
@@ -407,13 +403,7 @@ export default {
   'Or sign in via e-mail': 'Oder per E-Mail anmelden',
   'Your e-mail address': 'Deine E-Mail-Adresse',
   'Invitation code (optional)': 'Einladungscode (optional)',
-  'Get a sign-in link': 'Anmeldelink erhalten',
   'Try again': 'Noch einmal versuchen',
-  'The app that shows you how to mix the right watercolours for your pictures.': 'Die App, die dir zeigt, wie du mit Aquarell die korrekten Farben für deine Bilder mischt.',
-  'Add a reference photo for your picture': 'Referenzfoto für dein Bild einfügen',
-  'Add your watercolours': 'Deine Aquarellfarben hinzufügen',
-  'Let the app analyse the mixes': 'Farbmix analysieren lassen',
-  'A watercolour palette beside the printed colour cards and the picture as numbered areas': 'Ein Aquarellkasten neben den gedruckten Farbkarten und dem Bild als nummerierte Flächen',
   // App
   'Hide': 'Ausblenden',
   'Tour': 'Rundgang',
@@ -478,8 +468,6 @@ export default {
   '79 EUR once': '79 EUR einmalig',
   // Cookie banner (ConsentBanner)
   'Cookies and statistics': 'Cookies und Statistik',
-  'Some cookies are needed to sign in. With your permission this site also uses Google Analytics to count visits: that sets cookies and sends usage data to Google, also to the USA. Your photos are never uploaded. You can change your choice at any time under "Cookies".':
-    'Einige Cookies sind für die Anmeldung nötig. Mit deiner Erlaubnis nutzt diese Seite außerdem Google Analytics, um Besuche zu zählen: Dabei werden Cookies gesetzt und Nutzungsdaten an Google übermittelt, auch in die USA. Deine Fotos werden nie hochgeladen. Du kannst deine Wahl jederzeit unter „Cookies“ ändern.',
   'Privacy policy': 'Datenschutzerklärung',
   Necessary: 'Notwendig',
   'always on': 'immer aktiv',
@@ -492,10 +480,6 @@ export default {
   'Save choice': 'Auswahl speichern',
   'Accept all': 'Alle akzeptieren',
   // Signing in and signing up (AccountGate)
-  'Sign in with e-mail': 'Anmelden mit E-Mail',
-  'Sign up for free': 'Kostenlos registrieren',
-  'Sign in with account': 'Jetzt anmelden',
-  'Create my account': 'Konto anlegen',
   // Menu button on a phone (App)
   Menu: 'Menü',
   // Help button (App)
@@ -598,4 +582,25 @@ export default {
   'Admin': 'Admin',
   'Signed in as {email} by {admin}.': 'Als {email} angemeldet durch {admin}.',
   'Back to admin': 'Zurück zum Admin',
+  // First screen, sign-in form and guests (AccountGate, SignInForm, SignUpDialog, App)
+  'A mixing recipe for each main colour in your photo': 'Für jede Hauptfarbe in deinem Foto ein Mischrezept',
+  'Your photo becomes numbered colour areas. Tap one for a recipe using your paints, with mixing ratios and water amounts.':
+    'Dein Foto wird zu nummerierten Farbflächen. Tippe eine an und sieh, welche deiner Aquarellfarben du in welchem Verhältnis und mit wie viel Wasser mischst.',
+  'See a sample recipe': 'Mischrezept im Beispielfoto ansehen',
+  'Try my own photo': 'Eigenes Foto ausprobieren',
+  'Open samples without an account. Your photo never leaves your device.': 'Beispielfotos ohne Konto öffnen. Dein Foto verlässt nie dein Gerät.',
+  'Which paints to use, how to combine them and how much water.': 'Welche Farben du brauchst, in welchem Verhältnis und mit wie viel Wasser.',
+  'The sample photo Rooftops at dusk as numbered colour areas, and the recipe of one of them': 'Das Beispielfoto Dächer in der Dämmerung als nummerierte Farbflächen und das Rezept für eine davon',
+  'Get recipes for your own photo': 'Finde Mischrezepte für dein eigenes Foto',
+  'Free: a 12-colour starter set, sample photos and one photo of your own with all image tools, including your own colours. No credit card needed.':
+    'Kostenlos dabei: ein Starterkasten mit 12 Farben, Beispielfotos und ein eigenes Foto mit allen Bildfunktionen, auch mit deinen eigenen Farben. Du brauchst keine Kreditkarte.',
+  'Email me the link': 'E-Mail-Link anfordern',
+  'The same link opens or creates your account, with no password needed.': 'Ein Link für Anmeldung und neues Konto, ohne Passwort.',
+  'I have an invitation code': 'Ich habe einen Einladungscode',
+  'What would the recipes for your own photo look like?': 'Welche Mischrezepte stecken in deinem eigenen Foto?',
+  'Try my photo': 'Mein Foto ausprobieren',
+  'Sign in': 'Anmelden',
+  'About': 'Über',
+  'Signing in requires necessary cookies. Only with permission does Google Analytics count visits and send data to Google, including in the USA. Change your choice anytime under “Cookies”.':
+    'Notwendige Cookies braucht die Anmeldung. Nur mit Erlaubnis zählt Google Analytics Besuche und sendet Daten an Google, auch in die USA. Deine Wahl kannst du jederzeit unter „Cookies“ ändern.',
 }

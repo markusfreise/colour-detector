@@ -4,7 +4,7 @@
   <div v-if="tour.step !== null" class="tour" role="dialog" :aria-label="t('Tour')" @keydown.esc="tour.end()">
     <div v-if="spot" class="tour__spot" :style="spotStyle" aria-hidden="true"></div>
     <div ref="card" class="tour__card" :style="cardStyle">
-      <p class="tour__count">{{ tour.step + 1 }} / {{ steps.length }}</p>
+      <p v-if="!tour.hint" class="tour__count">{{ tour.step + 1 }} / {{ steps.length }}</p>
       <h2 class="tour__title">{{ t(step.title) }}</h2>
       <p class="tour__text">
         {{ t(step.text) }}

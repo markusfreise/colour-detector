@@ -881,9 +881,11 @@ Behalte das Seitenverhältnis des Fotos. Ein Bild mit anderem Ausschnitt als der
 
 ## Anmelden
 
-Die Web-App bittet dich, dich anzumelden, bevor sie sich öffnet. Ein Passwort gibt es nicht: Du gibst deine E-Mail-Adresse ein und drückst **Anmeldelink erhalten**. Eine Mail mit einem Link kommt; öffne ihn innerhalb von 15 Minuten auf demselben Gerät und im selben Browser, und du bist angemeldet. Kommt keine Mail, sieh im Spam-Ordner nach oder drücke **Andere Adresse verwenden**, um neu zu beginnen.
+Die Beispielfotos kannst du dir ohne Konto ansehen: **Mischrezept im Beispielfoto ansehen** auf der Startseite öffnet eines, und in jedem Beispielfoto ist alles frei, was ein Bild haben kann. Für ein eigenes Foto und um ein Bild in deiner Sammlung zu sichern, bittet dich die Web-App, dich anzumelden.
 
-Neu hier? Wähle **Jetzt registrieren** unter dem Formular. Die Registrierung funktioniert genauso, mit einem Feld mehr: **Einladungscode (optional)**. Ohne Code bekommst du ein kostenloses Konto; mit einem gültigen Code beginnt dein Konto mit einer Lebenszeit-Lizenz. Jeder Code gilt einmal.
+Ein Passwort gibt es nicht: Du gibst deine E-Mail-Adresse ein und drückst **E-Mail-Link anfordern**. Eine Mail mit einem Link kommt; öffne ihn innerhalb von 15 Minuten auf demselben Gerät und im selben Browser, und du bist angemeldet. Kommt keine Mail, sieh im Spam-Ordner nach oder drücke **Andere Adresse verwenden**, um neu zu beginnen.
+
+Neu hier? Es ist dasselbe Formular und derselbe Link: Gibt es zu deiner Adresse noch kein Konto, legt der Link ein kostenloses an. Hast du einen Einladungscode bekommen, drücke **Ich habe einen Einladungscode** und gib ihn ein, bevor du den Link anforderst; mit einem gültigen Code beginnt dein neues Konto mit einer Lebenszeit-Lizenz. Jeder Code gilt einmal.
 
 ### Zwei Häkchen vor dem Start
 
@@ -993,7 +995,7 @@ Die App braucht zwei kleine Cookies, damit du angemeldet bleibst. Mit deiner Erl
 - **Alle ablehnen** erlaubt nur, was für die Anmeldung nötig ist,
 - **Einstellungen** zeigt jede Kategorie, mit **Auswahl speichern**.
 
-Ohne deine Zustimmung wird nichts bei Google angefragt. Du kannst deine Wahl jederzeit mit **Cookies** unten auf der Seite ändern; nach 13 Monaten fragt die App erneut. Deine Fotos sind nie Teil einer Statistik.
+Ohne deine Zustimmung wird nichts bei Google angefragt. Du kannst deine Wahl jederzeit mit **Cookies** unten auf der Seite ändern; nach 13 Monaten fragt die App erneut. Davon unabhängig führt der Server der App Tagessummen, etwa wie viele Beispielfotos an einem Tag geöffnet wurden: nur Zahlen, ohne Cookies und ohne etwas, das auf eine Person hinweist. Deine Fotos sind nie Teil einer Statistik.
 
 ## Die Apps für iPhone, iPad und Mac
 

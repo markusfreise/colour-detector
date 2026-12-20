@@ -1,7 +1,8 @@
 <template>
   <!-- What is done with the picture as a whole: a new one, saving, the collection, printing. -->
   <nav class="imageops" :aria-label="t('Picture')">
-    <label class="button button--secondary imageops__button" data-tour="photo" :data-hint="t('New picture')">
+    <!-- A guest is asked to sign up before choosing a file, not after. -->
+    <label class="button button--secondary imageops__button" data-tour="photo" :data-hint="t('New picture')" @click="account.askToSignUp() && $event.preventDefault()">
       <AppIcon name="new" />
       <input class="imageops__file" type="file" accept="image/*,.wcl" :aria-label="t('New: choose a photo')" @change="onFile" />
     </label>
@@ -29,6 +30,7 @@ import { computed, nextTick } from 'vue'
 import { useAnalysisStore } from '../stores/analysis.js'
 import { useCollectionStore } from '../stores/collection.js'
 import { useProStore } from '../stores/pro.js'
+import { useAccountStore } from '../stores/account.js'
 import { isNative, sendNative } from '../lib/native.js'
 import AppIcon from './AppIcon.vue'
 import { useText } from '../i18n/index.js'
@@ -38,6 +40,7 @@ const emit = defineEmits(['show-collection', 'show-samples', 'export-picture'])
 const analysis = useAnalysisStore()
 const collection = useCollectionStore()
 const usePro = useProStore()
+const account = useAccountStore()
 
 // Something to print: colours in mix mode, a plan of layers in layer mode.
 const printable = computed(() => (analysis.layerMode ? !!analysis.layers : analysis.entries.length > 0))

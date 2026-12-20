@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { font: 12px/1.45 Inter, system-ui, sans-serif; margin: 16px; color: #222; }
+  h1 { font-size: 13px; margin: 0 0 8px; }
+  p { margin: 0 0 12px; color: #555; }
+  code { font-size: 11px; }
+  label.pick { display: block; padding: 10px; border: 1px dashed #aaa; border-radius: 6px; text-align: center; cursor: pointer; margin-bottom: 10px; }
+  input[type=file] { display: none; }
+  button { width: 100%; padding: 9px; border: 0; border-radius: 6px; background: #0d6efd; color: #fff; font-weight: 600; cursor: pointer; }
+  button[disabled] { opacity: .5; cursor: default; }
+  #status { margin-top: 10px; color: #555; }
+  #status.error { color: #b00020; }
+</style>
+</head>
+<body>
+  <h1>Watercolourlove marketing frames</h1>
+  <p>Choose the folder <code>marketing/screenshots</code>. It holds <code>iphone/</code>, <code>ipad/</code> and <code>mac/</code> with one PNG per screen. Without a folder the frames get grey placeholders.</p>
+  <label class="pick">Choose screenshot folder<input id="folder" type="file" webkitdirectory directory multiple></label>
+  <button id="build">Create frames</button>
+  <div id="status"></div>
+<script>
+  const folder = document.getElementById('folder');
+  const status = document.getElementById('status');
+  const button = document.getElementById('build');
+  let picked = [];
+
+  folder.addEventListener('change', () => {
+    picked = Array.from(folder.files).filter((f) => /\.(png|jpe?g)$/i.test(f.name));
+    status.className = '';
+    status.textContent = picked.length + ' images found';
+  });
+
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    status.textContent = 'Reading images ...';
+    const files = [];
+    for (const file of picked) {
+      files.push({ path: file.webkitRelativePath || file.name, bytes: new Uint8Array(await file.arrayBuffer()) });
+    }
+    status.textContent = 'Building frames ...';
+    parent.postMessage({ pluginMessage: { type: 'build', files } }, '*');
+  });
+
+  onmessage = (event) => {
+    const message = event.data.pluginMessage;
+    if (message && message.type === 'error') {
+      status.className = 'error';
+      status.textContent = 'FAILED: ' + message.text;
+      button.disabled = false;
+    }
+  };
+</script>
+</body>
+</html>

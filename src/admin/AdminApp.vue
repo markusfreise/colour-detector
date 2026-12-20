@@ -14,6 +14,17 @@
     </p>
 
     <template v-else-if="me">
+      <!-- From the first screen to a purchase: how many, never who (server/counts.php). -->
+      <section v-if="counts" class="admin__counts" aria-labelledby="admin-counts-title">
+        <h2 id="admin-counts-title" class="admin__detail-title">Last {{ counts.days }} days</h2>
+        <dl class="admin__counts-list">
+          <div v-for="row in counts.counts" :key="row.name" class="admin__counts-item">
+            <dt>{{ countLabels[row.name] ?? row.name }}</dt>
+            <dd>{{ row.n }}</dd>
+          </div>
+        </dl>
+      </section>
+
       <form class="admin__search" role="search" @submit.prevent="load(0)">
         <input v-model="query" class="input" type="search" placeholder="Search by e-mail address" aria-label="Search by e-mail address" />
         <button class="button" type="submit" :disabled="busy">Search</button>
@@ -167,7 +178,20 @@ const statuses = [
   { value: 'banned', label: 'Banned', hint: 'Signed out and can never sign in again.' },
 ]
 
+const countLabels = {
+  visit: 'First screen seen',
+  sample_opened: 'Sample opened',
+  recipe_seen: 'Recipe looked at',
+  signup_opened: 'Sign-in form opened',
+  signup: 'New accounts',
+  own_photo: 'Own photo opened',
+  unlock: 'Pictures unlocked',
+  purchase_pack: 'Picture packs bought',
+  purchase_plan: 'Plans bought',
+}
+
 const me = ref(null)
+const counts = ref(null)
 const users = ref([])
 const total = ref(0)
 const more = ref(false)
@@ -295,5 +319,8 @@ watch(selected, (user) => {
 })
 watch(() => selected.value?.id, () => (confirming.value = ''))
 
-onMounted(() => load(0))
+onMounted(async () => {
+  await load(0)
+  if (me.value) counts.value = await attempt(() => call('admin/counts'))
+})
 </script>

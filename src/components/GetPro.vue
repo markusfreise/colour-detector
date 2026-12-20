@@ -1,7 +1,11 @@
 <template>
   <!-- Until everything is unlocked: the plans, one click away, as a button like the others around
        the picture. Its cross hides it for this session; the locked buttons stay ghosted. -->
-  <span v-if="!pro.active && !pro.promoHidden" class="getpro">
+  <!-- For a guest it is the way to their own photo instead. -->
+  <span v-if="account.guest" class="getpro">
+    <button class="getpro__open getpro__open--guest" type="button" @click="account.askToSignUp()">{{ t('Try my photo') }}</button>
+  </span>
+  <span v-else-if="!pro.active && !pro.promoHidden" class="getpro">
     <button class="getpro__open" type="button" @click="emit('open')">
       {{ t('Get pro') }}
       <CreditCount />
@@ -16,10 +20,12 @@
 
 <script setup>
 import { useProStore } from '../stores/pro.js'
+import { useAccountStore } from '../stores/account.js'
 import CreditCount from './CreditCount.vue'
 import { useText } from '../i18n/index.js'
 
 const { t } = useText()
 const pro = useProStore()
+const account = useAccountStore()
 const emit = defineEmits(['open'])
 </script>

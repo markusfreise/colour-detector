@@ -10,9 +10,11 @@ part: The app
 
 ## Signing in
 
-The web app asks you to sign in before it opens. There is no password: you enter your e-mail address and press **Get a sign-in link**. A mail arrives with a link; open it on the same device and in the same browser, within 15 minutes, and you are signed in. If the mail does not come, look in your spam folder or press **Use different address** to start again.
+You can look at the samples without an account: **See a sample recipe** on the first screen opens one, and every sample is open with everything a picture can have. For a photo of your own, and to save a picture in your collection, the web app asks you to sign in.
 
-New here? Choose **Sign up** under the form. Signing up works the same way, with one extra field: **Invitation code (optional)**. Without a code you get a free account; with a valid code your account starts with a lifetime licence. Each code works once.
+There is no password: you enter your e-mail address and press **Email me the link**. A mail arrives with a link; open it on the same device and in the same browser, within 15 minutes, and you are signed in. If the mail does not come, look in your spam folder or press **Use different address** to start again.
+
+New here? It is the same form and the same link: if there is no account for your address yet, opening the link makes a free one. If you were given an invitation code, press **I have an invitation code** and enter it before you ask for the link; with a valid code your new account starts with a lifetime licence. Each code works once.
 
 ### Two statements before you start
 
@@ -122,7 +124,7 @@ The app needs two small cookies to keep you signed in. With your permission it a
 - **Reject all** allows only what is needed to sign in,
 - **Settings** shows each category, with **Save choice**.
 
-Without your consent, nothing is requested from Google. You can change your choice at any time with **Cookies** at the bottom of the page; the app asks again after 13 months. Your photos are never part of any statistics.
+Without your consent, nothing is requested from Google. You can change your choice at any time with **Cookies** at the bottom of the page; the app asks again after 13 months. Apart from that, the server of the app keeps daily totals, such as how many samples were opened on a day: numbers only, without cookies and without anything that points to a person. Your photos are never part of any statistics.
 
 ## The apps for iPhone, iPad and Mac
 

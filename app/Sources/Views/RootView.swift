@@ -142,7 +142,7 @@ struct RootView: View {
     #if DEBUG
     nonisolated(unsafe) private static var screenshotDone = false
 
-    /// "-screen paintbox|collection|editor|breakdown|samples|settings|colours|paywall|preferences" opens that screen at
+    /// "-screen paintbox|collection|editor|breakdown|samples|settings|colours|mix|paywall|preferences" opens that screen at
     /// launch, for screenshots; "-view mixed|target|overlay|original|template" sets what the picture shows;
     /// "-sample" steps to the next sample photo; "-closeup" opens a close-up, "-framing" starts choosing one.
     private func openScreenForScreenshot() async {
@@ -150,7 +150,16 @@ struct RootView: View {
         guard !Self.screenshotDone else { return }
         Self.screenshotDone = true
         let arguments = ProcessInfo.processInfo.arguments
-        if arguments.contains("-sample") { session.loadSample() }
+        // "-sample" steps to the next sample photo, "-sample 6" opens that one of `Session.samples`.
+        if let index = arguments.firstIndex(of: "-sample") {
+            if let number = arguments.dropFirst(index + 1).first.flatMap({ Int($0) }) { session.loadSample(number) } else { session.loadSample() }
+        }
+        // "-colours 8" sets the number of colours; the settings card, opened below, shows it once it changes again.
+        let colours = arguments.firstIndex(of: "-colours").flatMap({ arguments.dropFirst($0 + 1).first }).flatMap({ Int($0) })
+        if let colours {
+            session.settings.colours = colours
+            session.analyse()
+        }
         // "-geometric" switches to areas with straight edges.
         if arguments.contains("-geometric") { session.settings.geometric = true }
         // "-monochrome" paints the picture in grey, each value with one paint.
@@ -191,8 +200,21 @@ struct RootView: View {
             if !session.layerMode { session.inspect(entry: 2) }
             showingBreakdown = true
         case "samples": showingSamples = true
-        case "settings": open(.settings)
+        case "settings":
+            open(.settings)
+            // The card reads the settings when they change: set the colours once more while it is open.
+            if let colours {
+                try? await Task.sleep(for: .milliseconds(300))
+                session.settings.colours = colours + 1
+                session.settings.colours = colours
+            }
         case "colours": open(.colours)
+        // "mix": the colours card, with the first colour mixed from two paints or more on the colour card.
+        case "mix":
+            open(.colours)
+            if !session.layerMode, let index = session.entries.firstIndex(where: { ($0.recipe?.paints.count ?? 0) >= 2 }) {
+                session.inspect(entry: index)
+            }
         case "paywall": showingPaywall = true
         case "preferences": openPreferences()
         default: break

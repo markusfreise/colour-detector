@@ -11,6 +11,7 @@ import { boxMask, detailWash } from '../lib/details.js'
 import { toOklabPixels, SIMPLIFY_ZERO, FINEST } from '../lib/segment.js'
 import { closeupSize } from '../lib/closeup.js'
 import { useProStore } from './pro.js'
+import { useAccountStore } from './account.js'
 import { hashOf } from '../lib/picture.js'
 import { isWclFile, readWcl } from '../lib/wcl.js'
 import { DEFAULT_FORMS, toneOfHex } from '../lib/blocking.js'
@@ -352,6 +353,9 @@ export const useAnalysisStore = defineStore('analysis', {
       await this.loadFromSource(sample.url, t('{name} (sample)', { name: t(sample.name) }), { sample: true, hash: null })
     },
     async loadFile(file) {
+      // A guest has the samples; a photo of one's own comes with the free account.
+      const account = useAccountStore()
+      if (account.askToSignUp()) return
       // A picture file (.wcl) opens as it was saved; it joins the collection when it is saved there.
       if (isWclFile(file)) {
         try {
@@ -367,6 +371,7 @@ export const useAnalysisStore = defineStore('analysis', {
       const hash = await hashOf(file).catch(() => null)
       this.settings.blockingSplit = null
       await this.loadFromSource(url, file.name, { sample: false, hash })
+      account.count('own_photo')
     },
     /**
      * The settings and paints of a restore link (the QR code of a printed sheet, lib/restoreLink.js)

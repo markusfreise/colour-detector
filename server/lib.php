@@ -9,6 +9,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/entitlements.php';
 require_once __DIR__ . '/migrations.php';
 require_once __DIR__ . '/ledger.php';
+require_once __DIR__ . '/counts.php';
 
 const SESSION_COOKIE = 'cd_session';
 const STATE_COOKIE = 'cd_state';
@@ -335,6 +336,7 @@ function userByEmail(string $email): array
         run('INSERT INTO users (email, created_at, picture_salt) VALUES (?, ?, ?)', [$email, time(), bin2hex(random_bytes(16))]);
         $user = row('SELECT * FROM users WHERE email = ?', [$email]);
         grantWelcomeCredits(db(), (int) $user['id']);
+        addCount('signup');
     }
     return $user;
 }

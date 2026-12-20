@@ -49,6 +49,9 @@ switch ($route) {
             'invitation' => !empty(config('invitation')['codes']),
         ]);
 
+    case 'count':
+        countEvent();
+
     case 'auth/app/exchange':
         exchangeHandoff();
 

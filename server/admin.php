@@ -60,6 +60,9 @@ function adminRoute(string $route): never
         returnToAdmin();
     }
     $admin = requireAdmin();
+    if ($route === 'admin/counts') {
+        sendCounts();
+    }
     if ($route === 'admin/users') {
         method('GET');
         listUsers($admin);

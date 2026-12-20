@@ -49,7 +49,7 @@ Das Modell behandelt jede Farbe als transparenten Filter auf weißem Papier. Es 
 
 Was du bekommst, hängt vom Umfang ab:
 
-- **Kostenlos:** die Analyse, jedes Rezept, Mischen und Schichten, gemischt aus einem **Einsteigerkasten** mit zwölf Farben, wie ein günstiger Schulmalkasten sie hat. Du registrierst dich mit einer E-Mail-Adresse.
+- **Kostenlos:** die Analyse, jedes Rezept, Mischen und Schichten, gemischt aus einem **Einsteigerkasten** mit zwölf Farben, wie ein günstiger Schulmalkasten sie hat. Die Beispielfotos öffnest du ohne Konto; für ein eigenes Foto registrierst du dich mit einer E-Mail-Adresse.
 - **Ein Bild, mit einem Guthaben:** dieses Bild aus deinen eigenen Farben gemischt: 40 gängige Farben mit Name und Pigment und jede Farbe, die du selbst einträgst. Sichern, Drucken und Ausschnitte gehören dazu. Jedes Konto beginnt mit einem Guthaben.
 - **Pro:** deine eigenen Farben für jedes Bild, beliebig viele Farbkästen und die Farbkarten von Schmincke Horadam, Winsor & Newton Professional, Michael Harding und Sennelier L'Aquarelle.
 
@@ -89,4 +89,4 @@ Nein. Farben, Mischungen und Rezepte werden auf deinem Gerät berechnet, und das
 
 ### Ist Watercolourlove kostenlos?
 
-Du kannst es kostenlos mit einer E-Mail-Adresse ausprobieren: die Analyse und jedes Rezept, gemischt aus einem Einsteigerkasten mit zwölf Farben. Für das Mischen aus deinen eigenen Farben brauchst du ein Guthaben für ein Bild oder Pro.
+Ein Beispielfoto öffnest du ohne Konto. Mit einem kostenlosen Konto, für das du nur eine E-Mail-Adresse brauchst, nutzt du eigene Fotos: die Analyse und jedes Rezept, gemischt aus einem Einsteigerkasten mit zwölf Farben. Für das Mischen aus deinen eigenen Farben brauchst du ein Guthaben für ein Bild oder Pro.

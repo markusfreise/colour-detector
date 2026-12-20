@@ -58,9 +58,9 @@ const LANGS = {
       topic: 'Topic',
       faq: 'Questions and answers',
       cta: {
-        title: 'Try it with your own reference',
-        text: 'Open a photo, and Watercolourlove finds the colours that matter and works out a recipe for each: which paints, in what ratio, with how much water. Free to try with an e-mail address; the photo stays on your device.',
-        button: 'Open the app',
+        title: 'A mixing recipe for each main colour in your photo',
+        text: 'Your photo becomes numbered colour areas. Tap one for a recipe using your paints, with mixing ratios and water amounts. Open samples without an account. Your photo never leaves your device.',
+        button: 'See a sample recipe',
       },
       chart: {
         colour: 'Colour',
@@ -99,9 +99,9 @@ const LANGS = {
       topic: 'Thema',
       faq: 'Fragen und Antworten',
       cta: {
-        title: 'Probier es mit deinem eigenen Foto',
-        text: 'Öffne ein Foto, und Watercolourlove findet die Farben, auf die es ankommt, und rechnet für jede ein Rezept aus: welche Farben, in welchem Verhältnis, mit wie viel Wasser. Kostenlos ausprobieren mit einer E-Mail-Adresse; das Foto bleibt auf deinem Gerät.',
-        button: 'App öffnen',
+        title: 'Für jede Hauptfarbe in deinem Foto ein Mischrezept',
+        text: 'Dein Foto wird zu nummerierten Farbflächen. Tippe eine an und sieh, welche deiner Aquarellfarben du in welchem Verhältnis und mit wie viel Wasser mischst. Beispielfotos ohne Konto öffnen. Dein Foto verlässt nie dein Gerät.',
+        button: 'Mischrezept im Beispielfoto ansehen',
       },
       chart: {
         colour: 'Farbe',
@@ -295,7 +295,7 @@ function chart(lang, id) {
 /** The way into the app, on a topic page. */
 function cta(lang) {
   const { title, text, button } = LANGS[lang].words.cta
-  return `<aside class="cta"><p class="cta__title">${esc(title)}</p><p class="cta__text">${esc(text)}</p><a class="cta__button" href="${SITE}/">${esc(button)}</a></aside>\n`
+  return `<aside class="cta"><p class="cta__title">${esc(title)}</p><p class="cta__text">${esc(text)}</p><a class="cta__button" href="${SITE}/#sample">${esc(button)}</a></aside>\n`
 }
 
 // ------------------------------------------------------------ Pages
@@ -338,6 +338,13 @@ function page(lang, { title, description, body, navHtml, other, canonical, alter
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Watercolourlove">
+<meta property="og:url" content="${canonical}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:image" content="${SITE}/og-${lang}.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="${assets}manual.css">
 <link rel="canonical" href="${canonical}">
 <link rel="alternate" hreflang="en" href="${alternates.en}">
@@ -461,7 +468,7 @@ function crawlFiles(books, topics) {
     '',
     '> Watercolourlove is a tool for painters who work from photos, made for professionals and ambitious amateurs: it identifies the colours in a reference that matter and works out how to mix each one from the paints you own, which paints, in what ratio, with how much water.',
     '',
-    `A web app at ${SITE}/ (free account with just an e-mail address; prepaid picture packs or Pro for more), also for iPhone, iPad and Mac. The focus is recognising colours and their mixes: colour areas, recipes from your own paints, blocking of light and shadow, values, layer mode for glazing, close-ups, and calibrating the paints to your own swatches. Printouts with a grid and numbered areas are secondary aids. It knows 40 common colours and, with Pro, the colour charts of Schmincke Horadam, Winsor & Newton Professional, Michael Harding and Sennelier L'Aquarelle. Everything is worked out on the device: photos are never uploaded, and pictures, paint boxes and collection stay in the browser. The manual, in English and German, explains the app and painting with watercolour.`,
+    `A web app at ${SITE}/ (samples open without an account; free account with just an e-mail address for your own photos; prepaid picture packs or Pro for more), also for iPhone, iPad and Mac. The focus is recognising colours and their mixes: colour areas, recipes from your own paints, blocking of light and shadow, values, layer mode for glazing, close-ups, and calibrating the paints to your own swatches. Printouts with a grid and numbered areas are secondary aids. It knows 40 common colours and, with Pro, the colour charts of Schmincke Horadam, Winsor & Newton Professional, Michael Harding and Sennelier L'Aquarelle. Everything is worked out on the device: photos are never uploaded, and pictures, paint boxes and collection stay in the browser. The manual, in English and German, explains the app and painting with watercolour.`,
     '',
     '## About',
     '',

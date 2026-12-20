@@ -49,7 +49,7 @@ The model treats every paint as a transparent filter on white paper. It never us
 
 What you get depends on the plan:
 
-- **Free:** the analysis, every recipe, mix and layer mode, mixed from a Starter box of twelve colours as a cheap student set has them. You sign up with an e-mail address.
+- **Free:** the analysis, every recipe, mix and layer mode, mixed from a Starter box of twelve colours as a cheap student set has them. The samples open without an account; for your own photo you sign up with an e-mail address.
 - **One picture, with a credit:** that picture mixed from your own paints: 40 common colours by name and pigment, and any paint you enter yourself. Saving, printing and close-ups come with it. Every account starts with one credit.
 - **Pro:** your own paints for every picture, as many paint boxes as you like, and the colour charts of Schmincke Horadam, Winsor & Newton Professional, Michael Harding and Sennelier L'Aquarelle.
 
@@ -89,4 +89,4 @@ No. The colours, mixes and recipes are worked out on your device, and the photo 
 
 ### Is Watercolourlove free?
 
-You can try it for free with an e-mail address: the analysis and every recipe, mixed from a Starter box of twelve colours. Mixing from your own paints needs a picture credit or Pro.
+You can open a sample without an account. With a free account, which needs only an e-mail address, you use your own photos: the analysis and every recipe, mixed from a Starter box of twelve colours. Mixing from your own paints needs a picture credit or Pro.

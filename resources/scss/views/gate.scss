@@ -196,6 +196,39 @@
     }
 
     // The sample first, one's own photo second, as wide as each other.
+    // The way to the recipes in four steps, each number in a dark circle.
+    &__steps {
+        display: grid;
+        gap: #{pxtorem(5)};
+        margin: #{pxtorem(10)} 0 #{pxtorem(14)};
+        padding: 0;
+        list-style: none;
+        counter-reset: step;
+    }
+
+    &__step {
+        counter-increment: step;
+        display: flex;
+        align-items: center;
+        gap: #{pxtorem(10)};
+        color: var(--c-head);
+        font-weight: 600;
+
+        &::before {
+            content: counter(step);
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: #{pxtorem(28)};
+            height: #{pxtorem(28)};
+            border-radius: 50%;
+            background: var(--c-corporate);
+            color: var(--c-on-corporate);
+            font-size: var(--fs-small);
+            font-weight: 700;
+        }
+    }
+
     &__start {
         display: grid;
         gap: #{pxtorem(10)};

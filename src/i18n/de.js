@@ -583,9 +583,11 @@ export default {
   'Signed in as {email} by {admin}.': 'Als {email} angemeldet durch {admin}.',
   'Back to admin': 'Zurück zum Admin',
   // First screen, sign-in form and guests (AccountGate, SignInForm, SignUpDialog, App)
-  'A mixing recipe for each main colour in your photo': 'Für jede Hauptfarbe in deinem Foto ein Mischrezept',
-  'Your photo becomes numbered colour areas. Tap one for a recipe using your paints, with mixing ratios and water amounts.':
-    'Dein Foto wird zu nummerierten Farbflächen. Tippe eine an und sieh, welche deiner Aquarellfarben du in welchem Verhältnis und mit wie viel Wasser mischst.',
+  'Find watercolour mix recipes for painting from a photo': 'Finde Mischrezepte für dein Aquarell nach Foto',
+  'Upload a photo': 'Öffne ein Foto',
+  'Choose which colours to use': 'Wähle deine Aquarellfarben aus',
+  'Adapt settings for best results': 'Passe die Einstellungen an',
+  'Find the colour mix recipes': 'Finde die Farbmischrezepte',
   'See a sample recipe': 'Mischrezept im Beispielfoto ansehen',
   'Try my own photo': 'Eigenes Foto ausprobieren',
   'Open samples without an account. Your photo never leaves your device.': 'Beispielfotos ohne Konto öffnen. Dein Foto verlässt nie dein Gerät.',
